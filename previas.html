@@ -64,6 +64,23 @@ $("form").addEventListener("submit", e => {
   }
   $("site").scrollIntoView({ behavior: "smooth" });
 });
-</script>
+</scri// Toque em um item para abrir o exemplo.
+const EXEMPLOS = {
+  "Cardápio de pizzas":"Calabresa, Mussarela, Frango com catupiry, Portuguesa", "Promoções do dia":"Pizza grande + refrigerante", "Área de entrega":"Bairros que você atende",
+  "Catálogo de produtos":"Roupas, Calçados, Acessórios", "Ofertas":"Produtos com desconto da semana", "Formas de pagamento":"PIX, cartão e dinheiro",
+  "Serviços e preços":"Corte, Barba, Corte + barba", "Nossos cortes":"Degradê, Social, Navalhado", "Horários":"Seus dias e horários de atendimento",
+  "Cabelo e unhas":"Escova, Hidratação, Manicure", "Antes e depois":"Fotos dos seus trabalhos",
+  "Cardápio":"Entradas, Pratos, Bebidas, Sobremesas", "Prato do dia":"O destaque de hoje", "Como chegar":"Seu endereço e mapa",
+  "Planos":"Mensal, Trimestral, Anual", "Aulas":"Musculação, Funcional, Dança", "Estrutura":"Fotos da sua academia"
+};
+$("itens").style.cursor = "pointer";
+$("itens").addEventListener("click", e => {
+  const item = e.target.closest("#itens > div");
+  if (!item) return;
+  const aberto = item.querySelector("small");
+  if (aberto) return aberto.remove();
+  item.append(Object.assign(document.createElement("small"), { textContent: "Exemplo: " + (EXEMPLOS[item.textContent] || ""), style: "display:block;margin-top:8px" }));
+});
+$("chamar").addEventListener("click", () => alert("Isto é uma prévia. No site pronto, este botão fala com o seu negócio."));pt>
 </body>
 </html>
