@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NINO 4V1 - Prévia do seu site</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#050805;color:#fff;font-family:Arial,sans-serif;padding:20px;max-width:650px;margin:auto}
+h1{color:#39ff14;text-align:center;margin-bottom:15px}
+input,select,button,.btn{width:100%;padding:15px;margin-bottom:10px;border-radius:10px;border:1px solid #39ff14;background:#101810;color:#fff;font-size:16px}
+button,.btn{background:#39ff14;color:#001000;font-weight:bold;display:block;text-align:center;text-decoration:none}
+#site{display:none;margin:20px 0;border-radius:16px;overflow:hidden;background:#fff;color:#151515;border:4px solid #222}
+.capa{padding:45px 20px;text-align:center;color:#fff;background:var(--c)}
+.capa h2{font-size:30px;overflow-wrap:anywhere}
+.capa p{margin-top:8px}
+.itens{padding:18px}
+.itens div{padding:14px;border-left:5px solid var(--c);background:#f2f2f2;margin-bottom:10px;border-radius:8px}
+.chamar{margin:0 18px 18px;padding:14px;border-radius:30px;text-align:center;color:#fff;background:var(--c);font-weight:bold}
+a.voltar{color:#39ff14;display:block;text-align:center}
+</style>
+</head>
+<body>
+<h1>Veja a prévia do seu site</h1>
+<form id="form">
+<input id="nome" placeholder="Nome do seu negócio" maxlength="40" required>
+<select id="tipo"></select>
+<button>VER PRÉVIA</button>
+</form>
+<div id="site">
+<div class="capa"><h2 id="titulo"></h2><p id="frase"></p></div>
+<div class="itens" id="itens"></div>
+<div class="chamar" id="chamar"></div>
+</div>
+<a class="btn" id="quero" style="display:none">QUERO ESSE SITE</a>
+<a class="voltar" href="/">Voltar para a NINO</a>
+<script>
+// Coloque seu WhatsApp: 55 + DDD + número, só números. Vazio = botão escondido.
+const WHATSAPP = "";
+const TIPOS = {
+  "Pizzaria":    ["#b3261e","Pizza quentinha na sua casa",["Cardápio de pizzas","Promoções do dia","Área de entrega"],"Fazer pedido"],
+  "Loja":        ["#5b2bb5","As novidades estão aqui",["Catálogo de produtos","Ofertas","Formas de pagamento"],"Comprar"],
+  "Barbearia":   ["#1d1d1d","Corte e barba com estilo",["Serviços e preços","Nossos cortes","Horários"],"Agendar horário"],
+  "Salão":       ["#b83273","Sua beleza em boas mãos",["Cabelo e unhas","Antes e depois","Horários"],"Agendar horário"],
+  "Restaurante": ["#a35200","Sabor feito com carinho",["Cardápio","Prato do dia","Como chegar"],"Reservar mesa"],
