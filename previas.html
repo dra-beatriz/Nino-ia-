@@ -64,7 +64,7 @@ $("form").addEventListener("submit", e => {
   }
   $("site").scrollIntoView({ behavior: "smooth" });
 });
-</scri// Toque em um item para abrir o exemplo.
+// Toque em um item para abrir o exemplo.
 const EXEMPLOS = {
   "Cardápio de pizzas":"Calabresa, Mussarela, Frango com catupiry, Portuguesa", "Promoções do dia":"Pizza grande + refrigerante", "Área de entrega":"Bairros que você atende",
   "Catálogo de produtos":"Roupas, Calçados, Acessórios", "Ofertas":"Produtos com desconto da semana", "Formas de pagamento":"PIX, cartão e dinheiro",
@@ -81,6 +81,7 @@ $("itens").addEventListener("click", e => {
   if (aberto) return aberto.remove();
   item.append(Object.assign(document.createElement("small"), { textContent: "Exemplo: " + (EXEMPLOS[item.textContent] || ""), style: "display:block;margin-top:8px" }));
 });
-$("chamar").addEventListener("click", () => alert("Isto é uma prévia. No site pronto, este botão fala com o seu negócio."));pt>
+$("chamar").addEventListener("click", () => alert("Isto é uma prévia. No site pronto, este botão fala com o seu negócio."));
+</script>
 </body>
 </html>
