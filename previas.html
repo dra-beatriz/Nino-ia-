@@ -43,3 +43,27 @@ const TIPOS = {
   "Barbearia":   ["#1d1d1d","Corte e barba com estilo",["Serviços e preços","Nossos cortes","Horários"],"Agendar horário"],
   "Salão":       ["#b83273","Sua beleza em boas mãos",["Cabelo e unhas","Antes e depois","Horários"],"Agendar horário"],
   "Restaurante": ["#a35200","Sabor feito com carinho",["Cardápio","Prato do dia","Como chegar"],"Reservar mesa"],
+  "Academia":    ["#0a6b3b","Seu treino começa hoje",["Planos","Aulas","Estrutura"],"Começar agora"]
+};
+const $ = id => document.getElementById(id);
+for (const t in TIPOS) $("tipo").add(new Option(t, t));
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const nome = $("nome").value.trim(), tipo = $("tipo").value;
+  if (!nome) return;
+  const [cor, frase, itens, botao] = TIPOS[tipo];
+  $("site").style.setProperty("--c", cor);
+  $("titulo").textContent = nome;
+  $("frase").textContent = frase;
+  $("chamar").textContent = botao;
+  $("itens").replaceChildren(...itens.map(i => Object.assign(document.createElement("div"), { textContent: i })));
+  $("site").style.display = "block";
+  if (WHATSAPP) {
+    $("quero").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Quero o site para " + nome + " (" + tipo + ")");
+    $("quero").style.display = "block";
+  }
+  $("site").scrollIntoView({ behavior: "smooth" });
+});
+</script>
+</body>
+</html>
