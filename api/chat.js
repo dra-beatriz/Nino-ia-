@@ -16,7 +16,7 @@ module.exports = async function handler(req, res) {
       headers: { "Content-Type": "application/json", "x-goog-api-key": key },
       body: JSON.stringify({
         system_instruction: { parts: [{ text: "Você é a NINO, assistente do projeto NINO 4V1. Responda em português, de forma simpática e curta." }] },
-        contents: [{ role: "user", parts: [{ text: message }] }],
+        contents: [{ role: "user", parts: [{ text: message }] }],        generationConfig: { thinkingConfig: { thinkingLevel: "low" } },
       }),
     });
     const data = await r.json();
