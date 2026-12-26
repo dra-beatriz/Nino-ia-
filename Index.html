@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NINO 4V1 - Inteligência Artificial</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050805;color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ display:flex;justify-content:center;
+}
+.app{width:100%;max-width:650px;padding:25px}
+header{text-align:center;padding:25px 10px}
+.logo{
+ font-size:38px;font-weight:bold;
+ color:#39ff14;text-shadow:0 0 20px #39ff14;
+}
+header p{color:#aaa}
+.status{color:#39ff14;font-size:13px}
+.chat{
+ background:#0d140d;border:1px solid #17451b;
+ border-radius:15px;padding:18px;
+ height:55vh;min-height:300px;
+ overflow-y:auto;
+}
+.msg{
+ padding:13px 16px;border-radius:12px;
+ margin:12px 0;max-width:85%;
+ line-height:1.5;white-space:pre-wrap;
+}
+.bot{background:#142114;border:1px solid #245b24}
+.user{background:#164b1a;margin-left:auto}
+form{display:flex;gap:8px;margin-top:15px}
+input{
+ flex:1;min-width:0;padding:16px;
+ background:#101810;color:white;
+ border:1px solid #39ff14;border-radius:10px;
+ outline:none;font-size:16px;
+}
+button{
+ background:#39ff14;color:#001000;
+ border:0;border-radius:10px;
+ padding:0 20px;font-weight:bold;
+ cursor:pointer;font-size:15px;
+}
+button:hover{background:#8aff78}
+footer{text-align:center;color:#666;font-size:12px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="logo">NINO 4V1</div>
+ <p>Sua inteligência artificial pessoal</p>
+ <div class="status">● SISTEMA ONLINE</div>
+</header>
+
+<div class="chat" id="chat">
+ <div class="msg bot">
+Olá! Eu sou a NINO 4V1! 💚
+
+Estou pronta para conversar com você. O que vamos fazer hoje?
+ </div>
+</div>
+
+<form id="form">
+ <input id="mensagem" placeholder="Converse com a NINO..." autocomplete="off">
+ <button type="submit">ENVIAR</button>
+</form>
+
+<footer>NINO 4V1 • Inteligência em evolução</footer>
+</div>
+
+<script>
+const form=document.getElementById("form");
+const input=document.getElementById("mensagem");
+const chat=document.getElementById("chat");
+
+form.addEventListener("submit",async function(e){
+ e.preventDefault();
+ const texto=input.value.trim();
+ if(!texto)return;
+
+ adicionar(texto,"user");
+ input.value="";
+
+ const resposta=adicionar("Pensando...","bot");
+
+ try{
+  const retorno=await fetch("/api/chat",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message:texto})
+  });
+
+  if(!retorno.ok)throw new Error("Servidor indisponível");
+  const dados=await retorno.json();
+  resposta.textContent=dados.reply || "Não recebi uma resposta.";
+ }catch(erro){
+  resposta.textContent="Ainda estou sendo configurada! Em breve poderei conversar com inteligência artificial. 💚";
+ }
+});
+
+function adicionar(texto,tipo){
+ const div=document.createElement("div");
+ div.className="msg "+tipo;
+ div.textContent=texto;
+ chat.appendChild(div);
+ chat.scrollTop=chat.scrollHeight;
+ return div;
+}
+</script>
+</body>
+</html>
